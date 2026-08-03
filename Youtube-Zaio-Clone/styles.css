@@ -1,0 +1,411 @@
+/* Import Roboto (the actual free font YouTube uses for UI text) */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap');
+
+:root {
+  --font-primary: "Roboto", "Arial", sans-serif;
+  --font-brand: "YouTube Sans", "Roboto", "Arial", sans-serif; /* fallback since YT Sans is proprietary */
+
+  --color-bg: #fff;
+  --color-bg-secondary: #e5e5e5;
+  --color-text: #0f0f0f;
+  --color-text-muted: rgb(158, 156, 156);
+  --color-text-subtle: rgb(177, 176, 176);
+  --color-border: rgb(198, 198, 198);
+  --color-hover: rgb(205, 203, 203);
+  --color-chip: rgba(239, 239, 239, 0.954);
+  --color-chip-active-bg: #0f0f0f;
+  --color-chip-active-text: #fff;
+  --color-accent: rgb(6, 95, 212);
+  --color-shadow: rgba(0, 0, 0, 0.1);
+  --color-duration-bg: rgba(0, 0, 0, 0.8);
+  --color-duration-text: #fff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #0f0f0f;
+    --color-bg-secondary: #272727;
+    --color-text: #f1f1f1;
+    --color-text-muted: #aaa;
+    --color-text-subtle: #717171;
+    --color-border: #3f3f3f;
+    --color-hover: #272727;
+    --color-chip: rgba(255, 255, 255, 0.1);
+    --color-chip-active-bg: #fff;
+    --color-chip-active-text: #0f0f0f;
+    --color-accent: #3ea6ff;
+    --color-shadow: rgba(0, 0, 0, 0.4);
+    --color-duration-bg: rgba(0, 0, 0, 0.8);
+    --color-duration-text: #fff;
+  }
+}
+
+body {
+  font-family: var(--font-primary);
+  font-weight: 400;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+body:has(#menu-toggle:checked) .collapsed {
+    display: none;
+}
+
+body:has(#menu-toggle:checked) .menu-icon {
+    display: flex;
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    border: none;
+    box-sizing: border-box;
+    background: none;
+}
+
+
+input {
+   outline: none;
+   -webkit-appearance: none;
+   border: none;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+button:focus-visible,
+label.hamburger:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+.nav-bar {
+    padding-left: 1rem;
+    padding-right: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 3.5rem;
+    background: var(--color-bg);
+    z-index: 15;
+    position: fixed;
+}
+
+.left {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 13%;
+}
+
+
+.hamburger {
+    cursor: pointer;
+    display: inline-flex;
+}
+
+
+.create {
+    display: flex;
+    font-size: 0.7rem;
+    align-items: center;
+    border-radius: .3rem;
+    border: 0.2rem black;
+}
+
+.sign-in {
+    display: flex;
+    font-size: 0.6rem;
+    align-items: center;
+    border-radius: 1rem;
+    border: 0.05rem solid var(--color-border);
+    justify-content: center;
+    cursor: pointer;
+}
+
+
+.sign-in span {
+    color: var(--color-accent);
+    padding: 0.2rem;
+}
+
+.sign-in .label {
+    padding-right: 0.6rem;
+    color: var(--color-accent);
+}
+
+.logo img {
+    width: 5rem;
+}
+
+.centre {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+}
+
+.centre i {
+    cursor: pointer;
+}
+
+
+
+.search-bar {
+    display: flex;
+    border: 0.05rem solid var(--color-border);
+    border-radius: 1.3rem;
+    width: 100%;
+    max-width: 28rem;
+    justify-content: space-between;
+    height: 2rem;
+    min-width: 0;
+}
+
+
+.search-bar input {
+    padding-left: 0.6rem;
+    color: var(--color-text);
+}
+
+.search-bar button {
+    border-left: 0.05rem solid var(--color-border);
+    padding: 0.3rem;
+    cursor: pointer;
+}
+
+.right {
+    display: flex;
+    gap: 1.5rem;
+    
+}
+
+.right i, .right h3, .right .label {
+    cursor: pointer;
+}
+
+
+
+
+.menu-2 {
+    display: flex;
+}
+
+.top-menu {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding-left: 6rem;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.top-menu::-webkit-scrollbar {
+    display: none;
+}
+
+.top-menu span {
+    background-color: var(--color-chip);
+    border-radius: 0.2rem;
+    padding: 0.25rem;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+    font-size: 0.7rem;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.top-menu span.chip-active {
+    background-color: var(--color-chip-active-bg);
+    color: var(--color-chip-active-text);
+}
+
+
+.side-menu {
+    width: 4.5rem;
+    margin-top: 3rem;
+    height: calc(100vh);
+    position: fixed;
+    padding: 0.5rem;
+    background-color: var(--color-bg);
+    z-index: 10;
+}
+
+aside {
+    display: flex;
+    gap: 2rem;
+}
+
+.menu-icon {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    font-size: 0.6rem;
+    align-items: center;
+    cursor: pointer;
+    width: 100%;
+}
+
+
+
+.collapsed {
+    display: block;
+    width: 10rem;
+    background-color: var(--color-bg);
+    box-shadow: 2px 0 8px var(--color-shadow);
+    height: 100%;
+    z-index: 10;
+}
+
+.category-section {
+    width: 10rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.category-section h2 {
+    font-size: 1rem;
+}
+
+.category-section i {
+    font-size: 1rem;
+}
+
+.category {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 1rem;
+}
+
+.category .label {
+    font-size: 0.65rem;
+    font-weight: 390;
+    white-space: nowrap;
+}
+
+.category span {
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+
+footer {
+    align-self: flex-end;
+    font-size: 0.5rem;
+    display: grid;
+    padding-top: 0.5rem;
+}
+
+footer a {
+    text-decoration: none;
+    color: var(--color-text-subtle);
+}
+
+
+.video-area {
+    width: calc(100vw - 4.5rem);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem 1.5rem;
+    padding: 1rem 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.video{
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.thumbnail {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    background-color: var(--color-bg-secondary);
+}
+
+.thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.2s ease;
+}
+
+.video:hover .thumbnail img {
+    transform: scale(1.03);
+}
+
+.thumbnail span {
+    position: absolute;
+    bottom: 0.4rem;
+    right: 0.4rem;
+    background-color: var(--color-duration-bg);
+    color: var(--color-duration-text);
+    font-size: 0.7rem;
+    font-weight: 500;
+    padding: 0.15rem 0.35rem;
+    border-radius: 0.25rem;
+    line-height: 1;
+}
+
+.details {
+    padding-top: 0.6rem;
+}
+
+.details p {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+}
+
+.title {
+    font-size: 0.9rem;
+    font-weight: 500;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.main-content {
+    margin-left: 4.5rem;
+}
+
+@media (max-width: 768px) {
+    
+    .video-area {
+        grid-template-columns: repeat(1, 1fr);
+        padding-top: 2rem;
+    }
+
+    .search-bar {
+        width: 60%;
+    }
+
+    .mic, .right {
+        display: none;
+    }
+}
